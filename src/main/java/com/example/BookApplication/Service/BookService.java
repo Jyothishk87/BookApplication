@@ -2,8 +2,9 @@ package com.example.BookApplication.Service;
 
 import com.example.BookApplication.Entity.Book;
 import com.example.BookApplication.Repository.BookRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class BookService {
@@ -19,4 +20,8 @@ public class BookService {
        return bookRepository.save(book);
     }
 
+    public Optional<Book> getBookByid(Integer id)
+    {
+        return bookRepository.findById(id);
+    }
 }
